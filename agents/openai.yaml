@@ -1,0 +1,6 @@
+interface:
+  display_name: "星睿用户洞察报告"
+  short_description: "从门店录音生成标准用户洞察Excel交付件"
+  default_prompt: "Use $xingrui-user-insight-report to generate a customer insight Excel report from showroom transcript files."
+policy:
+  allow_implicit_invocation: true
