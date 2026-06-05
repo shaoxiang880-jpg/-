@@ -1,0 +1,46 @@
+:root {
+  --paper: #edf2ef;
+  --ink: #101820;
+  --ink-soft: #24323d;
+  --muted: #6a756f;
+  --line: rgba(16, 24, 32, 0.13);
+  --line-strong: rgba(16, 24, 32, 0.34);
+  --teal: #1f8b82;
+  --green: #2f8f45;
+  --yellow: #ffcf3c;
+  --signal: #e7483a;
+  --font-main: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB',
+    'Noto Sans CJK SC', sans-serif;
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--paper);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--yellow);
+}
+
+#root {
+  min-height: 100svh;
+}
