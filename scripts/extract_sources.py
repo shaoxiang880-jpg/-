@@ -67,7 +67,7 @@ def workbook_summary(path: Path) -> dict:
         from openpyxl import load_workbook  # type: ignore
         from openpyxl.utils import get_column_letter  # type: ignore
     except ImportError as exc:
-        raise SystemExit("缺少 openpyxl。请先安装 requirements.txt，或使用星睿同学内置 Python 运行时。") from exc
+        raise SystemExit("缺少 openpyxl。请先安装 requirements.txt，或使用桌面 Agent 内置 Python 运行时。") from exc
 
     workbook = load_workbook(path, data_only=False)
     result = {"path": str(path), "sheets": []}

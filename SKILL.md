@@ -1,9 +1,9 @@
 ---
-name: xingrui-user-insight-report
-description: Generate end-to-end automotive showroom customer insight reports for 星睿同学/GeelyClaw desktop agents from sales recording transcripts, Word/TXT/DOCX files, Excel templates, scoring standards, and existing sample reports. Use when the user asks for 用户洞察报告, 单客户洞察Excel, 批量录音报告, 录音原文分析, 展厅体验评分, 购车需求/决策/议价洞察, 销售动作缺失分析, or wants to reuse a company Excel template to produce a validated .xlsx deliverable.
+name: user-insight-analysis-report
+description: Generate end-to-end automotive showroom customer insight reports for desktop AI agents from sales recording transcripts, Word/TXT/DOCX files, Excel templates, scoring standards, and existing sample reports. Use when the user asks for 用户洞察报告, 单客户洞察Excel, 批量录音报告, 录音原文分析, 展厅体验评分, 购车需求/决策/议价洞察, 销售动作缺失分析, or wants to reuse a company Excel template to produce a validated .xlsx deliverable.
 ---
 
-# Xingrui User Insight Report
+# User Insight Analysis Report
 
 This skill turns automotive showroom recordings into a business-ready Excel 用户洞察报告. The agent reads the recording evidence, drafts structured report rows, fills the company Excel template, and verifies the workbook before delivery.
 
