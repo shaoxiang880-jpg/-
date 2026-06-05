@@ -9,6 +9,30 @@ This skill turns automotive showroom recordings into a business-ready Excel 用�
 
 ## Core Workflow
 
+### Stable One-Command Mode
+
+For desktop agents that may interrupt long multi-step jobs, use the stable runner first. It extracts the transcript, drafts a complete 9-sheet JSON payload, fills the Excel template, and verifies the workbook in one command:
+
+```bash
+python scripts/run_user_insight_report.py \
+  --input "/path/to/recording.docx" \
+  --output "/path/to/output/客户-用户洞察报告.xlsx"
+```
+
+Use optional flags when the filename does not contain clear metadata:
+
+```bash
+python scripts/run_user_insight_report.py \
+  --input "/path/to/recording.docx" \
+  --output "/path/to/output/report.xlsx" \
+  --salesperson "销售顾问" \
+  --customer "客户先生" \
+  --phone-tail "0000" \
+  --model "车型"
+```
+
+The runner writes intermediate files to `work/transcript.txt` and `work/report_rows.json`. Use this mode when the user wants a stable finished Excel more than a highly customized narrative.
+
 1. Clarify the task target, input files, output format, and acceptance standard. If the user only says "做用户洞察报告", assume the default output is one Excel workbook per customer.
 2. Read `references/ai_employee_manual.md` for operating instructions and `references/task_standard.md` for evidence, writing, scoring, and validation rules.
 3. Extract transcript text with `scripts/extract_sources.py`. Read both paragraphs and tables for `.docx`; do not rely on filenames alone for customer facts.
@@ -65,6 +89,7 @@ python scripts/create_template_from_report.py \
 - `references/json_contract.md`: the exact JSON format consumed by the Excel builder.
 - `assets/templates/用户洞察报告模板.xlsx`: reusable Excel template derived from a finished report and cleaned into placeholders.
 - `assets/examples/report_rows_example.json`: runnable example payload for testing the template and builder.
+- `scripts/run_user_insight_report.py`: one-command stable pipeline for desktop agents.
 - `scripts/`: deterministic helpers for extraction, template generation, Excel building, and validation.
 
 ## Quality Bar

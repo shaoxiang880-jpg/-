@@ -42,6 +42,14 @@ MMDD/销售顾问-客户先生-手机尾号-车型-用户洞察报告.xlsx
 
 ## 执行顺序
 
+稳定模式优先。桌面 Agent 容易在长流程里中断时，不要手写大段 JSON，不要把 9 张表拆成多轮生成，直接运行：
+
+```bash
+python scripts/run_user_insight_report.py --input "/path/to/recording.docx" --output "/path/to/output.xlsx"
+```
+
+稳定模式会自动生成 `work/transcript.txt`、`work/report_rows.json` 和最终 Excel。只有用户明确要求深度定制时，才进入下面的人工增强流程。
+
 1. 确认任务目标、输入、输出和验收标准。歧义会影响结论时，直接指出；合理假设足够安全时，说明假设并继续。
 2. 用 `scripts/extract_sources.py` 抽取录音全文。`.docx` 必须读段落和表格。
 3. 读 `task_standard.md` 和 `report_schema.md`，按 9 张表结构组织内容。
